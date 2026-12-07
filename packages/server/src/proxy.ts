@@ -10,6 +10,7 @@ const TRACKER_PATHS = [
   /^\/v1\/events$/,
   /^\/v1\/realtime\/heartbeat$/,
   /^\/v1\/feedback$/,
+  /^\/v1\/errors$/,
 ]
 
 const METHODS = new Set(['GET', 'HEAD', 'POST'])

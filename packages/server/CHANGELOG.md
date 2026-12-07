@@ -1,5 +1,11 @@
 # @invisitdev/server
 
+## 0.4.2 (2026-12-08)
+
+### Fixed
+
+- The proxy passes `/v1/errors` on, so error tracking works through a first-party proxy. Before, those reports fell through to your app and were lost.
+
 ## 0.4.1 (2026-11-10)
 
 ### Added
