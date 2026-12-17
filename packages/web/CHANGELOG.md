@@ -1,5 +1,15 @@
 # @invisitdev/web
 
+## Unreleased
+
+### Changed
+
+- Debug sessions are gone: the dashboard no longer opens them, and the tracker ignores debug links.
+
+### Fixed
+
+- iPads count as tablets running iPadOS. Safari on iPad asks for desktop sites by default and sends the same user agent as a Mac, so these visits used to show up as desktop and macOS.
+
 ## 0.6.1 (2026-11-10)
 
 ### Changed

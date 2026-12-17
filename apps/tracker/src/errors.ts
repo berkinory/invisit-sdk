@@ -1,4 +1,5 @@
 import type { ErrorSource } from './errors-watch.ts'
+import { withTouch } from './device.ts'
 import { INGEST_CONTENT_TYPE } from './transport.ts'
 import type { TrackerContext } from './types.ts'
 
@@ -18,7 +19,7 @@ export interface ErrorsDeps {
   readonly errorsCollector: string
   readonly errorsSiteId: string
   readonly errorsContext: TrackerContext
-  readonly errorsToken?: string | undefined
+  readonly errorsTouch?: boolean
   readonly errorsAllowed: () => boolean
   readonly errorsVisit: () => string | null
   readonly errorsPage: () => string
@@ -206,7 +207,7 @@ export function createErrors(
   let leaving = false
 
   const send = (payload: string, beacon: boolean): void => {
-    const url = `${deps.errorsCollector.replace(/\/+$/, '')}/v1/errors`
+    const url = withTouch(`${deps.errorsCollector.replace(/\/+$/, '')}/v1/errors`, deps.errorsTouch)
     if (beacon && win.navigator.sendBeacon?.(url, payload)) return
     void win
       .fetch(url, {
@@ -250,7 +251,6 @@ export function createErrors(
         sdk: deps.errorsContext.sdk,
         sdk_version: deps.errorsContext.sdk_version,
         sent_at: new Date().toISOString(),
-        ...(deps.errorsToken ? { debug_token: deps.errorsToken } : {}),
         errors,
       }),
       beacon,

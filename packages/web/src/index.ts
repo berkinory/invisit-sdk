@@ -14,7 +14,7 @@ export interface InitOptions {
      path such as "/_i". */
   readonly baseUrl?: string
   /** Logs each delivery and why anything was refused, and lets a browser driven by automation
-     send events. They still count: test without counting from Settings → Debug. */
+     send events. They still count. */
   readonly debug?: boolean
   /** "none" keeps even the consent answer and the owner's opt-out off the device. */
   readonly storage?: 'auto' | 'none'

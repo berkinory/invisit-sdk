@@ -7,6 +7,7 @@ import {
   MAX_SEND_BYTES,
   TRACKER_SCHEMA_VERSION,
 } from './constants.ts'
+import { withTouch } from './device.ts'
 import type { RetryQueue } from './storage.ts'
 import type { EventBatchBody, HeartbeatBody, TrackerContext, TrackerEvent } from './types.ts'
 
@@ -16,18 +17,17 @@ export interface TransportDeps {
   readonly collectorUrl: string
   readonly siteId: string
   readonly context: TrackerContext
+  readonly touch?: boolean
   readonly queue: RetryQueue
   readonly now: () => number
   readonly fetchImpl?: ((url: string, init: RequestInit) => Promise<Response>) | undefined
   readonly beaconImpl?: ((url: string, body: string) => boolean) | undefined
   readonly schedule?: ((task: () => void, delayMs: number) => void) | undefined
   readonly random?: () => number
-  /* Debug only. The problem is null once the collector took the batch, or names why it did not. */
+  /* data-debug only. The problem is null once the collector took the batch, or names why it did not. */
   readonly onDelivery?:
     | ((events: readonly TrackerEvent[], problem: string | null) => void)
     | undefined
-  /* A debug session: its batches are judged and never stored, and it never counts as present. */
-  readonly debugToken?: string | undefined
   /* The collector names the visit the batch landed in. */
   readonly onVisit?: (visitId: string) => void
   readonly maySend?: () => boolean
@@ -71,8 +71,8 @@ function retryAfterMs(header: string | null, now: number): number | null {
 }
 
 export function createTransport(deps: TransportDeps) {
-  const eventsUrl = endpoint(deps.collectorUrl, '/v1/events')
-  const heartbeatUrl = endpoint(deps.collectorUrl, '/v1/realtime/heartbeat')
+  const eventsUrl = withTouch(endpoint(deps.collectorUrl, '/v1/events'), deps.touch)
+  const heartbeatUrl = withTouch(endpoint(deps.collectorUrl, '/v1/realtime/heartbeat'), deps.touch)
 
   const schedule =
     deps.schedule ??
@@ -108,7 +108,7 @@ export function createTransport(deps: TransportDeps) {
 
   const serialize = (
     payload:
-      | Pick<EventBatchBody, 'context' | 'events' | 'debug_token'>
+      | Pick<EventBatchBody, 'context' | 'events'>
       | Omit<HeartbeatBody, 'schema_version' | 'site_id' | 'sent_at'>,
   ): string =>
     JSON.stringify({
@@ -138,11 +138,7 @@ export function createTransport(deps: TransportDeps) {
   }
 
   const body = (events: readonly TrackerEvent[]): string => {
-    return serialize({
-      context: deps.context,
-      events,
-      ...(deps.debugToken ? { debug_token: deps.debugToken } : {}),
-    })
+    return serialize({ context: deps.context, events })
   }
 
   const requeue = (events: readonly TrackerEvent[], reason: string): void => {
@@ -277,7 +273,7 @@ export function createTransport(deps: TransportDeps) {
     },
 
     sendHeartbeat(payload: Omit<HeartbeatBody, 'schema_version' | 'site_id' | 'sent_at'>) {
-      if (!maySend() || deps.held?.() === true || deps.debugToken) return
+      if (!maySend() || deps.held?.() === true) return
       const serialized = serialize(payload)
 
       const beaconImpl = deps.beaconImpl

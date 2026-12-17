@@ -56,7 +56,7 @@ Events from a backend go through `@invisitdev/server`: https://invisit.dev/docs/
 
 ## 4. Check that it works
 
-Deploy, open the site, then open **Realtime** in the dashboard: the visit shows up within seconds. If nothing arrives, **Settings → Blocked traffic** lists what the collector refused and why; the usual cause is the site's domain missing from **Settings → Collection**. **Settings → Debug** opens the site in a sandbox, localhost included, and shows each event with the collector's verdict without counting it.
+Deploy, open the site, then open **Realtime** in the dashboard: the visit shows up within seconds. If nothing arrives, **Settings → Blocked traffic** lists what the collector refused and why; the usual cause is the site's domain missing from **Settings → Collection**.
 
 ## Reference
 

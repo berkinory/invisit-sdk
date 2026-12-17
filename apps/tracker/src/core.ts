@@ -11,6 +11,7 @@ import {
   TRACKER_VERSION,
 } from './constants.ts'
 import type { TrackerErrors } from './errors.ts'
+import { isTouchMac } from './device.ts'
 import { watchErrors } from './errors-watch.ts'
 import type { TrackerExtras } from './extras.ts'
 import type { FeedbackConfig, FeedbackMessage, TrackerFeedback } from './feedback.ts'
@@ -114,9 +115,6 @@ export interface TrackerOptions {
   readonly fetchImpl?: (url: string, init: RequestInit) => Promise<Response>
   readonly beaconImpl?: (url: string, body: string) => boolean
   readonly onRouteChange?: () => void
-  /* Set for a debug session, which outranks the owner's own opt-out on this device. */
-  readonly debugToken?: string
-  readonly onDelivery?: (events: readonly TrackerEvent[], problem: string | null) => void
 }
 
 export interface Tracker {
@@ -167,6 +165,7 @@ export function createTracker(options: TrackerOptions): Tracker {
     sdk: options.sdk ?? TRACKER_SDK,
     sdk_version: options.sdkVersion ?? TRACKER_VERSION,
   }
+  const touch = isTouchMac(win)
 
   let stopped = false
   const excludedPath = (): boolean =>
@@ -175,7 +174,7 @@ export function createTracker(options: TrackerOptions): Tracker {
     !stopped &&
     !config.disabled &&
     privacy.mayCollect() &&
-    (options.debugToken !== undefined || localStore.get(IGNORE_KEY) !== '1') &&
+    localStore.get(IGNORE_KEY) !== '1' &&
     !excludedPath()
 
   const later = options.schedule ?? ((task: () => void, ms: number) => win.setTimeout(task, ms))
@@ -190,6 +189,7 @@ export function createTracker(options: TrackerOptions): Tracker {
     collectorUrl: options.collectorUrl,
     siteId: options.siteId,
     context,
+    touch,
     maySend: () => {
       const allowed = mayCollect()
       if (!allowed) signals.update()
@@ -202,13 +202,11 @@ export function createTracker(options: TrackerOptions): Tracker {
     beaconImpl: options.beaconImpl,
     schedule: options.schedule,
     onVisit: (id) => void (visit = [session.peek(now()), id]),
-    debugToken: options.debugToken,
     onDelivery:
-      options.debug === true || options.debugToken !== undefined
+      options.debug === true
         ? (events, problem) => {
             if (problem) win.console?.warn?.('[invisit] refused:', problem, events)
             else win.console?.info?.('[invisit] delivered', events)
-            options.onDelivery?.(events, problem)
           }
         : undefined,
   })
@@ -274,7 +272,7 @@ export function createTracker(options: TrackerOptions): Tracker {
           errorsCollector: options.collectorUrl,
           errorsSiteId: options.siteId,
           errorsContext: context,
-          errorsToken: options.debugToken,
+          errorsTouch: touch,
           errorsAllowed: mayCollect,
           errorsVisit: currentVisit,
           errorsPage: () => currentPage()?.url ?? '',
@@ -300,6 +298,7 @@ export function createTracker(options: TrackerOptions): Tracker {
       doc,
       feedbackCollector: options.collectorUrl,
       feedbackSiteId: options.siteId,
+      feedbackTouch: touch,
       settings,
       session: () => (mayCollect() ? session.current(now()) : null),
       pageUrl: () => currentPage()?.url ?? '',

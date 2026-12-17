@@ -88,7 +88,6 @@ export function printFinish(id: string, envKey: string | undefined, scriptTag: b
       'Verify',
       `run the site and open a page, then open Realtime for this site at ${APP_URL}. The visit shows up within seconds.`,
     ],
-    ['Debug', 'to test without counting, start a debug session from Settings → Debug.'],
     [
       'Automation',
       scriptTag

@@ -68,14 +68,12 @@ export type TrackerChunk =
   | 'interactions'
   | 'overlay'
   | 'feedback'
-  | 'debug'
   | 'errors'
 
 export const chunkGlobal = (name: TrackerChunk): string => `__invisit_${name}`
 
 export const OVERLAY_KEY = 'invisit.overlay'
 export const OVERLAY_HASH = 'invisit-heatmap='
-export const DEBUG_KEY = 'invisit.debug'
 
 /* The short-link click a redirect appends to a landing page; the collector reads and drops it. */
 export const LINK_CLICK_PARAM = 'ivc'

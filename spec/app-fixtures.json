@@ -1,0 +1,608 @@
+{
+  "valid": [
+    {
+      "name": "minimal screen view",
+      "batch": {
+        "schema_version": 1,
+        "sent_at": "2026-12-17T09:00:59.000Z",
+        "install_id": "5f0c2b7e-3a1d-4c2b-9e8f-1a2b3c4d5e6f",
+        "identity_mode": "install",
+        "app": {
+          "version": "3.4.1",
+          "build": "812",
+          "bundle_id": "com.example.driftnote"
+        },
+        "device": {
+          "platform": "ios",
+          "os_version": "26.2",
+          "model": "iPhone17,1",
+          "locale": "tr-TR",
+          "timezone": "Europe/Istanbul"
+        },
+        "sdk": {
+          "name": "invisit-swift",
+          "version": "1.0.0"
+        },
+        "events": [
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c01",
+            "occurred_at": "2026-12-17T09:00:01.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "screen_view",
+            "name": "Home"
+          }
+        ]
+      }
+    },
+    {
+      "name": "first launch with lifecycle, screens, events and identify",
+      "batch": {
+        "schema_version": 1,
+        "sent_at": "2026-12-17T09:00:59.000Z",
+        "install_id": "5f0c2b7e-3a1d-4c2b-9e8f-1a2b3c4d5e6f",
+        "identity_mode": "install",
+        "app": {
+          "version": "3.4.1",
+          "build": "812",
+          "bundle_id": "com.example.driftnote"
+        },
+        "device": {
+          "platform": "ios",
+          "os_version": "26.2",
+          "model": "iPhone17,1",
+          "locale": "tr-TR",
+          "timezone": "Europe/Istanbul"
+        },
+        "sdk": {
+          "name": "invisit-swift",
+          "version": "1.0.0"
+        },
+        "debug": false,
+        "dropped": {
+          "overflow": 0,
+          "expired": 3
+        },
+        "events": [
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c01",
+            "occurred_at": "2026-12-17T09:00:01.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "app_installed"
+          },
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c02",
+            "occurred_at": "2026-12-17T09:00:02.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "app_opened",
+            "cold": true
+          },
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c03",
+            "occurred_at": "2026-12-17T09:00:03.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "screen_view",
+            "name": "Onboarding / Welcome"
+          },
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c04",
+            "occurred_at": "2026-12-17T09:00:04.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "custom_event",
+            "name": "onboarding_completed",
+            "properties": {
+              "step_count": 4,
+              "skipped": false,
+              "variant": "b",
+              "referrer": null
+            }
+          },
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c05",
+            "occurred_at": "2026-12-17T09:00:05.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "identify",
+            "user": {
+              "id": "usr_87453",
+              "set": {
+                "plan": "pro",
+                "notes_count": 12
+              },
+              "set_once": {
+                "signup_method": "apple"
+              }
+            }
+          },
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c06",
+            "occurred_at": "2026-12-17T09:00:06.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "app_backgrounded"
+          }
+        ]
+      }
+    },
+    {
+      "name": "update, abnormal exit and crash on the next launch",
+      "batch": {
+        "schema_version": 1,
+        "sent_at": "2026-12-17T09:00:59.000Z",
+        "install_id": "5f0c2b7e-3a1d-4c2b-9e8f-1a2b3c4d5e6f",
+        "identity_mode": "install",
+        "app": {
+          "version": "3.4.1",
+          "build": "812",
+          "bundle_id": "com.example.driftnote"
+        },
+        "device": {
+          "platform": "ios",
+          "os_version": "26.2",
+          "model": "iPhone17,1",
+          "locale": "tr-TR",
+          "timezone": "Europe/Istanbul"
+        },
+        "sdk": {
+          "name": "invisit-swift",
+          "version": "1.0.0"
+        },
+        "events": [
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c01",
+            "occurred_at": "2026-12-17T09:00:01.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "app_updated",
+            "previous_version": "3.4.0",
+            "previous_build": "806"
+          },
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c02",
+            "occurred_at": "2026-12-17T09:00:02.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "app_exited_abnormally",
+            "reason": "watchdog"
+          },
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c03",
+            "occurred_at": "2026-12-17T09:00:03.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "crash",
+            "crash": {
+              "name": "EXC_BAD_ACCESS",
+              "message": "KERN_INVALID_ADDRESS at 0x0000000000000010",
+              "fatal": true,
+              "frames": [
+                {
+                  "fn": "SyncEngine.merge(_:)",
+                  "file": "SyncEngine.swift",
+                  "line": 214
+                }
+              ]
+            }
+          },
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c04",
+            "occurred_at": "2026-12-17T09:00:04.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "identify",
+            "user": {
+              "unset": [
+                "trial_ends_at"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "install id adopted from the Phase SDK, Android",
+      "batch": {
+        "schema_version": 1,
+        "sent_at": "2026-12-17T09:00:59.000Z",
+        "install_id": "01HZY3K8F2Q7W9X4V6B1N0M5CD",
+        "identity_mode": "install",
+        "app": {
+          "version": "2.0.0"
+        },
+        "device": {
+          "platform": "android",
+          "os_version": "16",
+          "model": "Pixel 10"
+        },
+        "sdk": {
+          "name": "invisit-react-native",
+          "version": "1.0.0"
+        },
+        "events": [
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c01",
+            "occurred_at": "2026-12-17T09:00:01.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "screen_view",
+            "name": "Settings"
+          }
+        ]
+      }
+    },
+    {
+      "name": "session identity mode",
+      "batch": {
+        "schema_version": 1,
+        "sent_at": "2026-12-17T09:00:59.000Z",
+        "install_id": "b2a1c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "identity_mode": "session",
+        "app": {
+          "version": "3.4.1",
+          "build": "812",
+          "bundle_id": "com.example.driftnote"
+        },
+        "device": {
+          "platform": "ios",
+          "os_version": "26.2",
+          "model": "iPhone17,1",
+          "locale": "tr-TR",
+          "timezone": "Europe/Istanbul"
+        },
+        "sdk": {
+          "name": "invisit-swift",
+          "version": "1.0.0"
+        },
+        "events": [
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c01",
+            "occurred_at": "2026-12-17T09:00:01.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "custom_event",
+            "name": "export_started"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "unknown event type",
+      "structural": true,
+      "batch": {
+        "schema_version": 1,
+        "sent_at": "2026-12-17T09:00:59.000Z",
+        "install_id": "5f0c2b7e-3a1d-4c2b-9e8f-1a2b3c4d5e6f",
+        "identity_mode": "install",
+        "app": {
+          "version": "3.4.1",
+          "build": "812",
+          "bundle_id": "com.example.driftnote"
+        },
+        "device": {
+          "platform": "ios",
+          "os_version": "26.2",
+          "model": "iPhone17,1",
+          "locale": "tr-TR",
+          "timezone": "Europe/Istanbul"
+        },
+        "sdk": {
+          "name": "invisit-swift",
+          "version": "1.0.0"
+        },
+        "events": [
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c01",
+            "occurred_at": "2026-12-17T09:00:01.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "page_view",
+            "name": "Home"
+          }
+        ]
+      }
+    },
+    {
+      "name": "screen name with a control character",
+      "structural": true,
+      "batch": {
+        "schema_version": 1,
+        "sent_at": "2026-12-17T09:00:59.000Z",
+        "install_id": "5f0c2b7e-3a1d-4c2b-9e8f-1a2b3c4d5e6f",
+        "identity_mode": "install",
+        "app": {
+          "version": "3.4.1",
+          "build": "812",
+          "bundle_id": "com.example.driftnote"
+        },
+        "device": {
+          "platform": "ios",
+          "os_version": "26.2",
+          "model": "iPhone17,1",
+          "locale": "tr-TR",
+          "timezone": "Europe/Istanbul"
+        },
+        "sdk": {
+          "name": "invisit-swift",
+          "version": "1.0.0"
+        },
+        "events": [
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c01",
+            "occurred_at": "2026-12-17T09:00:01.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "screen_view",
+            "name": "Home\nScreen"
+          }
+        ]
+      }
+    },
+    {
+      "name": "install id that is neither a UUID nor a ULID",
+      "structural": true,
+      "batch": {
+        "schema_version": 1,
+        "sent_at": "2026-12-17T09:00:59.000Z",
+        "install_id": "device-1234",
+        "identity_mode": "install",
+        "app": {
+          "version": "3.4.1",
+          "build": "812",
+          "bundle_id": "com.example.driftnote"
+        },
+        "device": {
+          "platform": "ios",
+          "os_version": "26.2",
+          "model": "iPhone17,1",
+          "locale": "tr-TR",
+          "timezone": "Europe/Istanbul"
+        },
+        "sdk": {
+          "name": "invisit-swift",
+          "version": "1.0.0"
+        },
+        "events": [
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c01",
+            "occurred_at": "2026-12-17T09:00:01.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "app_installed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "event id that is not a UUIDv7",
+      "structural": true,
+      "batch": {
+        "schema_version": 1,
+        "sent_at": "2026-12-17T09:00:59.000Z",
+        "install_id": "5f0c2b7e-3a1d-4c2b-9e8f-1a2b3c4d5e6f",
+        "identity_mode": "install",
+        "app": {
+          "version": "3.4.1",
+          "build": "812",
+          "bundle_id": "com.example.driftnote"
+        },
+        "device": {
+          "platform": "ios",
+          "os_version": "26.2",
+          "model": "iPhone17,1",
+          "locale": "tr-TR",
+          "timezone": "Europe/Istanbul"
+        },
+        "sdk": {
+          "name": "invisit-swift",
+          "version": "1.0.0"
+        },
+        "events": [
+          {
+            "event_id": "5f0c2b7e-3a1d-4c2b-9e8f-1a2b3c4d5e6f",
+            "occurred_at": "2026-12-17T09:00:01.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "app_installed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown field in the context",
+      "structural": true,
+      "batch": {
+        "schema_version": 1,
+        "sent_at": "2026-12-17T09:00:59.000Z",
+        "install_id": "5f0c2b7e-3a1d-4c2b-9e8f-1a2b3c4d5e6f",
+        "identity_mode": "install",
+        "app": {
+          "version": "3.4.1",
+          "build": "812",
+          "bundle_id": "com.example.driftnote"
+        },
+        "device": {
+          "platform": "ios",
+          "os_version": "26.2",
+          "model": "iPhone17,1",
+          "locale": "tr-TR",
+          "timezone": "Europe/Istanbul",
+          "idfa": "x"
+        },
+        "sdk": {
+          "name": "invisit-swift",
+          "version": "1.0.0"
+        },
+        "events": [
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c01",
+            "occurred_at": "2026-12-17T09:00:01.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "app_installed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no events",
+      "structural": true,
+      "batch": {
+        "schema_version": 1,
+        "sent_at": "2026-12-17T09:00:59.000Z",
+        "install_id": "5f0c2b7e-3a1d-4c2b-9e8f-1a2b3c4d5e6f",
+        "identity_mode": "install",
+        "app": {
+          "version": "3.4.1",
+          "build": "812",
+          "bundle_id": "com.example.driftnote"
+        },
+        "device": {
+          "platform": "ios",
+          "os_version": "26.2",
+          "model": "iPhone17,1",
+          "locale": "tr-TR",
+          "timezone": "Europe/Istanbul"
+        },
+        "sdk": {
+          "name": "invisit-swift",
+          "version": "1.0.0"
+        },
+        "events": []
+      }
+    },
+    {
+      "name": "identify that changes nothing",
+      "structural": false,
+      "batch": {
+        "schema_version": 1,
+        "sent_at": "2026-12-17T09:00:59.000Z",
+        "install_id": "5f0c2b7e-3a1d-4c2b-9e8f-1a2b3c4d5e6f",
+        "identity_mode": "install",
+        "app": {
+          "version": "3.4.1",
+          "build": "812",
+          "bundle_id": "com.example.driftnote"
+        },
+        "device": {
+          "platform": "ios",
+          "os_version": "26.2",
+          "model": "iPhone17,1",
+          "locale": "tr-TR",
+          "timezone": "Europe/Istanbul"
+        },
+        "sdk": {
+          "name": "invisit-swift",
+          "version": "1.0.0"
+        },
+        "events": [
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c01",
+            "occurred_at": "2026-12-17T09:00:01.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "identify",
+            "user": {}
+          }
+        ]
+      }
+    },
+    {
+      "name": "more properties than an event may carry",
+      "structural": false,
+      "batch": {
+        "schema_version": 1,
+        "sent_at": "2026-12-17T09:00:59.000Z",
+        "install_id": "5f0c2b7e-3a1d-4c2b-9e8f-1a2b3c4d5e6f",
+        "identity_mode": "install",
+        "app": {
+          "version": "3.4.1",
+          "build": "812",
+          "bundle_id": "com.example.driftnote"
+        },
+        "device": {
+          "platform": "ios",
+          "os_version": "26.2",
+          "model": "iPhone17,1",
+          "locale": "tr-TR",
+          "timezone": "Europe/Istanbul"
+        },
+        "sdk": {
+          "name": "invisit-swift",
+          "version": "1.0.0"
+        },
+        "events": [
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c01",
+            "occurred_at": "2026-12-17T09:00:01.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "custom_event",
+            "name": "x",
+            "properties": {
+              "p0": 0,
+              "p1": 1,
+              "p2": 2,
+              "p3": 3,
+              "p4": 4,
+              "p5": 5,
+              "p6": 6,
+              "p7": 7,
+              "p8": 8,
+              "p9": 9,
+              "p10": 10,
+              "p11": 11,
+              "p12": 12,
+              "p13": 13,
+              "p14": 14,
+              "p15": 15,
+              "p16": 16,
+              "p17": 17,
+              "p18": 18,
+              "p19": 19,
+              "p20": 20,
+              "p21": 21,
+              "p22": 22,
+              "p23": 23,
+              "p24": 24,
+              "p25": 25,
+              "p26": 26,
+              "p27": 27,
+              "p28": 28,
+              "p29": 29,
+              "p30": 30,
+              "p31": 31,
+              "p32": 32
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "the same event id twice",
+      "structural": false,
+      "batch": {
+        "schema_version": 1,
+        "sent_at": "2026-12-17T09:00:59.000Z",
+        "install_id": "5f0c2b7e-3a1d-4c2b-9e8f-1a2b3c4d5e6f",
+        "identity_mode": "install",
+        "app": {
+          "version": "3.4.1",
+          "build": "812",
+          "bundle_id": "com.example.driftnote"
+        },
+        "device": {
+          "platform": "ios",
+          "os_version": "26.2",
+          "model": "iPhone17,1",
+          "locale": "tr-TR",
+          "timezone": "Europe/Istanbul"
+        },
+        "sdk": {
+          "name": "invisit-swift",
+          "version": "1.0.0"
+        },
+        "events": [
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c01",
+            "occurred_at": "2026-12-17T09:00:01.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "app_installed"
+          },
+          {
+            "event_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2c01",
+            "occurred_at": "2026-12-17T09:00:01.000Z",
+            "session_id": "01941f2a-8c00-7a3e-9d4b-6c5e4f3a2b10",
+            "type": "app_opened",
+            "cold": true
+          }
+        ]
+      }
+    }
+  ]
+}

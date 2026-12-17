@@ -1,3 +1,4 @@
+import { withTouch } from './device.ts'
 import { INGEST_CONTENT_TYPE } from './transport.ts'
 
 /* The core passes these through unread; they are validated here. */
@@ -13,6 +14,7 @@ interface FeedbackDeps {
   readonly doc: Document
   readonly feedbackCollector: string
   readonly feedbackSiteId: string
+  readonly feedbackTouch?: boolean
   readonly settings: FeedbackConfig
   /* The visit this message belongs to, or null where it may not be linked to one. */
   readonly session: () => string | null
@@ -83,7 +85,10 @@ async function post(
   const session = deps.session()
   try {
     const response = await fetch(
-      `${deps.feedbackCollector.replace(/\/+$/, '')}/v1/feedback?site=${encodeURIComponent(deps.feedbackSiteId)}`,
+      withTouch(
+        `${deps.feedbackCollector.replace(/\/+$/, '')}/v1/feedback?site=${encodeURIComponent(deps.feedbackSiteId)}`,
+        deps.feedbackTouch,
+      ),
       {
         method: 'POST',
         credentials: 'omit',
