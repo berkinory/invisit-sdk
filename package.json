@@ -7,6 +7,7 @@
     "apps/tracker",
     "packages/web",
     "packages/server",
+    "packages/react-native",
     "packages/cli"
   ],
   "scripts": {

@@ -1,0 +1,84 @@
+{
+  "name": "@invisitdev/react-native",
+  "version": "0.1.0",
+  "private": false,
+  "description": "invisit for React Native and Expo apps: screens, events, sessions, installs and crashes, queued offline and sent in batches.",
+  "license": "MIT",
+  "homepage": "https://invisit.dev/docs/apps/react-native",
+  "keywords": [
+    "analytics",
+    "mobile-analytics",
+    "react-native",
+    "expo",
+    "privacy",
+    "invisit"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/berkinory/invisit-sdk.git",
+    "directory": "packages/react-native"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "app.plugin.js",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./expo-router": {
+      "types": "./dist/expo-router.d.ts",
+      "default": "./dist/expo-router.js"
+    },
+    "./app.plugin.js": "./app.plugin.js",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "bun ../../scripts/build-react-native-sdk.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@react-native-async-storage/async-storage": ">=1.17.0",
+    "@react-native-community/netinfo": ">=9.0.0",
+    "expo-application": ">=5.0.0",
+    "expo-device": ">=5.0.0",
+    "expo-localization": ">=14.0.0",
+    "expo-router": ">=3.0.0",
+    "react": ">=18.0.0",
+    "react-native": ">=0.72.0",
+    "react-native-device-info": ">=10.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@react-native-async-storage/async-storage": {
+      "optional": true
+    },
+    "@react-native-community/netinfo": {
+      "optional": true
+    },
+    "expo-application": {
+      "optional": true
+    },
+    "expo-device": {
+      "optional": true
+    },
+    "expo-localization": {
+      "optional": true
+    },
+    "expo-router": {
+      "optional": true
+    },
+    "react-native-device-info": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "react": "19.3.1",
+    "react-native": "0.89.1"
+  }
+}

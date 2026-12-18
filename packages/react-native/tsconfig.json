@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    // React Native's own globals (fetch, timers, require), not Bun's.
+    "types": ["react-native"],
+    "resolveJsonModule": true,
+    // The declarations are emitted file by file (oxc-transform), so the source must allow it.
+    "declaration": true,
+    "isolatedDeclarations": true
+  },
+  "include": ["src"]
+}

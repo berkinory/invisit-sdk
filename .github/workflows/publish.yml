@@ -1,7 +1,8 @@
 name: Publish
-# Mirrored from invisit's private repository. Publishes @invisitdev/web, @invisitdev/server and
-# the invisit installer CLI to npm when their package.json carries a version npm doesn't have
-# yet. Trusted publishing (OIDC): no npm token exists, and every release carries provenance.
+# Mirrored from invisit's private repository. Publishes @invisitdev/web, @invisitdev/server,
+# @invisitdev/react-native and the invisit installer CLI to npm when their package.json carries a
+# version npm doesn't have yet. Trusted publishing (OIDC): no npm token exists, and every release
+# carries provenance.
 on:
   push:
     branches: [main]
@@ -21,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [web, server, cli]
+        package: [web, server, react-native, cli]
     defaults:
       run:
         working-directory: packages/${{ matrix.package }}
