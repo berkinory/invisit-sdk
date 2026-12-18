@@ -2,7 +2,8 @@ name: Publish
 # Mirrored from invisit's private repository. Publishes @invisitdev/web, @invisitdev/server,
 # @invisitdev/react-native and the invisit installer CLI to npm when their package.json carries a
 # version npm doesn't have yet. Trusted publishing (OIDC): no npm token exists, and every release
-# carries provenance.
+# carries provenance. The Swift SDK ships as this repository itself: a new version in its
+# Limits.swift gets the plain semver tag SwiftPM resolves.
 on:
   push:
     branches: [main]
@@ -76,4 +77,28 @@ jobs:
             echo "$NAME@$VERSION is already on npm" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "Published $NAME@$VERSION (tag $TAG)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+  swift:
+    name: packages/swift
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          version="$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' packages/swift/Sources/Invisit/Core/Limits.swift)"
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+            echo "No semver version in Limits.swift: '$version'" >&2
+            exit 1
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$version" >/dev/null 2>&1; then
+            echo "Swift $version is already tagged" >> "$GITHUB_STEP_SUMMARY"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$version" -f sha="$(git rev-parse HEAD)" >/dev/null
+            echo "Tagged Swift $version" >> "$GITHUB_STEP_SUMMARY"
           fi

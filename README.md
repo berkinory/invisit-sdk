@@ -2,21 +2,24 @@
 
 [![@invisitdev/web](https://img.shields.io/npm/v/@invisitdev/web?color=000&label=%40invisitdev%2Fweb)](https://www.npmjs.com/package/@invisitdev/web)
 [![@invisitdev/server](https://img.shields.io/npm/v/@invisitdev/server?color=000&label=%40invisitdev%2Fserver)](https://www.npmjs.com/package/@invisitdev/server)
+[![@invisitdev/react-native](https://img.shields.io/npm/v/@invisitdev/react-native?color=000&label=%40invisitdev%2Freact-native)](https://www.npmjs.com/package/@invisitdev/react-native)
 [![invisit](https://img.shields.io/npm/v/invisit?color=000&label=invisit)](https://www.npmjs.com/package/invisit)
 [![Publish](https://github.com/berkinory/invisit-sdk/actions/workflows/publish.yml/badge.svg)](https://github.com/berkinory/invisit-sdk/actions/workflows/publish.yml)
 [![license](https://img.shields.io/badge/license-MIT-000)](LICENSE)
 
-The code that runs on your site and your server for [invisit](https://invisit.dev), privacy-first web analytics. Published in full so you can read exactly what it does before you ship it.
+The code that runs on your site, your server and in your app for [invisit](https://invisit.dev), privacy-first web and app analytics. Published in full so you can read exactly what it does before you ship it.
 
 ## Packages
 
-| Package                                  | Description                                                                            | Docs                                                                           |
-| ---------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| [`@invisitdev/web`](packages/web)        | The browser tracker as a typed, SSR-safe ES module, for any framework.                 | [README](packages/web/README.md), [Changelog](packages/web/CHANGELOG.md)       |
-| [`@invisitdev/server`](packages/server)  | First-party tracker proxy, crawler analytics and server-side events, on web standards. | [README](packages/server/README.md), [Changelog](packages/server/CHANGELOG.md) |
-| [`invisit`](packages/cli)                | The installer: `npx invisit init` adds the tracker to a web project.                   | [README](packages/cli/README.md)                                               |
-| [`apps/tracker`](apps/tracker)           | The tracker source. `invisit.js` and its optional chunks are built from it.            | Not published to npm                                                           |
-| [`plugins/wordpress`](plugins/wordpress) | The WordPress plugin: adds the tracker to a WordPress site, with settings in wp-admin. | [readme.txt](plugins/wordpress/readme.txt)                                     |
+| Package                                             | Description                                                                             | Docs                                                                                       |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [`@invisitdev/web`](packages/web)                   | The browser tracker as a typed, SSR-safe ES module, for any framework.                  | [README](packages/web/README.md), [Changelog](packages/web/CHANGELOG.md)                   |
+| [`@invisitdev/server`](packages/server)             | First-party tracker proxy, crawler analytics and server-side events, on web standards.  | [README](packages/server/README.md), [Changelog](packages/server/CHANGELOG.md)             |
+| [`@invisitdev/react-native`](packages/react-native) | Screens, events, users, sessions, installs and crashes from React Native and Expo apps. | [README](packages/react-native/README.md), [Changelog](packages/react-native/CHANGELOG.md) |
+| [`Invisit` for Swift](packages/swift)               | The same for iOS apps in Swift, through Swift Package Manager.                          | [README](packages/swift/README.md), [Changelog](packages/swift/CHANGELOG.md)               |
+| [`invisit`](packages/cli)                           | The installer: `npx invisit init` adds the tracker to a web project.                    | [README](packages/cli/README.md)                                                           |
+| [`apps/tracker`](apps/tracker)                      | The tracker source. `invisit.js` and its optional chunks are built from it.             | Not published to npm                                                                       |
+| [`plugins/wordpress`](plugins/wordpress)            | The WordPress plugin: adds the tracker to a WordPress site, with settings in wp-admin.  | [readme.txt](plugins/wordpress/readme.txt)                                                 |
 
 ## Quick start
 
