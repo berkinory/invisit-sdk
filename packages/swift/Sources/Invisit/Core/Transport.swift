@@ -168,8 +168,9 @@ func isOlderVersion(_ version: String, than minimum: String) -> Bool {
     return false
 }
 
-/* 1s doubling to a 5 minute cap, ±25% jitter, never sooner than the server's Retry-After. */
+/* 1s doubling to a 5 minute cap, ±25% jitter, never sooner than the server's Retry-After, which
+   is capped: a longer one would overflow the timer's nanoseconds and crash the app. */
 func backoffDelay(attempt: Int, retryAfter: TimeInterval?, random: Double) -> TimeInterval {
     let base = min(pow(2, Double(min(attempt, 20))), 300)
-    return max(base * (0.75 + random * 0.5), retryAfter ?? 0)
+    return max(base * (0.75 + random * 0.5), min(retryAfter ?? 0, Defaults.maxRetryAfter))
 }

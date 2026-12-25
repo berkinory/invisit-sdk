@@ -1,6 +1,7 @@
 {
   // A Worker in front of your site. After deploying, route it to your domain (Worker, Settings,
-  // Domains & Routes, Add route: example.com/*), or it only answers on its workers.dev address.
+  // Domains & Routes, Add route: example.com/*). Until then nothing calls it: it has no
+  // workers.dev address, where it would have no site behind it to pass requests to.
   "name": "invisit",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",

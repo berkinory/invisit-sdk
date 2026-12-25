@@ -10,6 +10,11 @@
 
 - iPads count as tablets running iPadOS. Safari on iPad asks for desktop sites by default and sends the same user agent as a Mac, so these visits used to show up as desktop and macOS.
 - Property keys and query parameters that only contain a sensitive word, such as `author`, `passengers`, `compass`, `max_tokens` or `session_count`, are no longer dropped.
+- A page view is counted once when a visitor accepts the consent banner right after moving to another page of a single-page app.
+- Events the collector could not take are retried on time while the page stays open. The retry was often skipped until the next event.
+- A page left open on a deleted site stays off when its hourly check fails.
+- A feedback form opened again while the last message is still sending keeps what is typed in it.
+- Opening a second heatmap link in the same tab uses its own dates and device.
 
 ## 0.6.1 (2026-11-10)
 

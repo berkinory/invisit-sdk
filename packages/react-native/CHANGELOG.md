@@ -1,5 +1,14 @@
 # @invisitdev/react-native
 
+## Unreleased
+
+### Fixed
+
+- `setConsent(false)` called while the app is still starting is applied and remembered. It used to be lost, and that launch's events were sent.
+- A user who refused stays refused when collection is turned off and on again in the app's settings, or an SDK update lifts a retirement.
+- Granting consent after a start without it records the launch, and the install when it is new. Both were missing, so apps that start with `consent: false` counted too few installs.
+- Counts of dropped events no longer go below zero when the queue is cleared while a batch is on its way.
+
 ## 0.1.0 (2026-12-18)
 
 ### Added

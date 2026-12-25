@@ -151,12 +151,17 @@ export function createTransport(deps: TransportDeps) {
     if (now < backoffUntil) return
     attempts += 1
     const ceiling = Math.min(BACKOFF_MAX_MS, BACKOFF_BASE_MS * 2 ** (attempts - 1))
-    const delay = Math.max(serverDelayMs ?? 0, ceiling / 2 + random() * (ceiling / 2))
+    const jittered = ceiling / 2 + random() * (ceiling / 2)
+    // Past 2^31 ms a timer fires at once.
+    const delay = Math.min(2e9, Math.max(serverDelayMs ?? 0, jittered))
     backoffUntil = now + delay
     const current = generation
     if (attempts < BACKOFF_MAX_ATTEMPTS) {
       schedule(() => {
-        if (current === generation) flush()
+        if (current !== generation) return
+        // The wait is over even if the clock, which can be coarser than the timer, says otherwise.
+        backoffUntil = 0
+        flush()
       }, delay)
     }
   }

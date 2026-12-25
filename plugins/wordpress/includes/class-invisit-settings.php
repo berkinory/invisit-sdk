@@ -120,10 +120,12 @@ final class Invisit_Settings {
 	private static function sanitize_roles( array $input ) {
 		$raw = isset( $input['excluded_roles'] ) && is_array( $input['excluded_roles'] ) ? $input['excluded_roles'] : array();
 
-		$roles = array_map( 'sanitize_key', array_filter( $raw, 'is_string' ) );
+		/*
+		 * Compared as submitted, not through sanitize_key(): a role slug may hold capitals or spaces.
+		 */
 		$known = array_keys( wp_roles()->get_names() );
 
-		return array_values( array_unique( array_intersect( $roles, $known ) ) );
+		return array_values( array_unique( array_intersect( array_filter( $raw, 'is_string' ), $known ) ) );
 	}
 
 	/**

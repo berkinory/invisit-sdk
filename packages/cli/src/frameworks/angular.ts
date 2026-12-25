@@ -10,7 +10,7 @@ import {
   Unsafe,
   type Style,
 } from '../source.ts'
-import { scriptTagOps } from './html.ts'
+import { scriptTagPlan } from './html.ts'
 
 /* Angular 19+: an app initializer beside the providers the CLI generated, guarded to run only in
    the browser so SSR stays untouched. Missing names are imported on their own lines, so the
@@ -52,8 +52,9 @@ function missingImport(
 
 export function planAngular(project: Project, id: string, tag: boolean): Plan {
   const label = 'Angular'
-  if (tag && project.exists('src/index.html')) {
-    return { label, ops: scriptTagOps(project, ['src/index.html'], id), usesPackage: false }
+  if (tag) {
+    const documents = project.exists('src/index.html') ? ['src/index.html'] : []
+    return scriptTagPlan(label, project, documents, id)
   }
   if (!project.exists(CONFIG)) return notFound(label, 'the application config', CONFIG, 'angular')
   const source = project.read(CONFIG) ?? ''

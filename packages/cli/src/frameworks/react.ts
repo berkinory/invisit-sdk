@@ -15,7 +15,7 @@ import { envKey, siteEnv, siteInline, siteValue, type SiteSource } from './site.
 /* React frameworks: a small component that calls init() in an effect, rendered once by the root
    layout. The component file is new; the layout only gains an import and one element. */
 
-const CHILDREN = /\{children\}(?=[ \t]*<|[ \t]*\)|[ \t]*$)/m
+const CHILDREN = /\{children\}(?=[ \t]*<|[ \t]*$)/m
 const SCRIPTS = /<Scripts\b[^>]*\/>/
 
 interface Component {

@@ -57,6 +57,8 @@ enum Defaults {
     static let host = URL(string: "https://api.invisit.dev")!
     static let flushInterval: TimeInterval = 30
     static let batchEvents = 50
+    /* The longest a server may ask to wait. Past it the queued events are too old to send. */
+    static let maxRetryAfter = QueueLimits.maxAge
     /* How long a launch after an abnormal exit waits for MetricKit to report a crash, which would
        explain that exit, before recording it as abnormal. */
     static let crashReportGrace: TimeInterval = 10

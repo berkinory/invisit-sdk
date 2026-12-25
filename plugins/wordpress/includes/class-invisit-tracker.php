@@ -60,8 +60,8 @@ final class Invisit_Tracker {
 
 	/**
 	 * Adds the tracker's settings to its tag. WordPress escapes every attribute value when it
-	 * prints the tag, and writes them in alphabetical order, so data-cfasync lands before src as
-	 * Cloudflare Rocket Loader requires.
+	 * prints the tag. Ours come first, because Cloudflare Rocket Loader wants data-cfasync before
+	 * src and only newer WordPress versions sort the attributes.
 	 *
 	 * @param array<string, string|bool> $attributes Attributes WordPress is about to print.
 	 * @return array<string, string|bool>
@@ -70,7 +70,7 @@ final class Invisit_Tracker {
 		if ( ! is_array( $attributes ) || ! isset( $attributes['id'] ) || self::TAG_ID !== $attributes['id'] ) {
 			return $attributes;
 		}
-		return array_merge( $attributes, self::tracker_attributes( Invisit_Settings::get() ) );
+		return self::tracker_attributes( Invisit_Settings::get() ) + $attributes;
 	}
 
 	/**

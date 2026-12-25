@@ -49,8 +49,9 @@ export class InvisitClient {
   private delivery: Delivery | null = null
   private device: DeviceFacts | null = null
   private ready = false
+  private launched = false
   private held: (() => void)[] = []
-  /* A setConsent before the stored state was read, applied once it is. */
+  /* A setConsent while the stored state is read or the launch is recorded, applied after. */
   private earlyConsent: boolean | undefined = undefined
   /* Set while consent is pending: the launch waits for the decision. */
   private pendingLaunchMs: number | null = null
@@ -161,7 +162,7 @@ export class InvisitClient {
   /** false stops collecting and forgets this install; true starts again. */
   setConsent(granted: boolean): void {
     if (!this.ready) {
-      // Decided before the stored state was read, or while waiting for this very decision.
+      // Decided before the SDK was ready, or while it waits for this very decision.
       this.earlyConsent = granted
       if (this.pendingLaunchMs !== null) void this.decidePending()
       return
@@ -170,7 +171,9 @@ export class InvisitClient {
       if (!granted) {
         this.queue?.clear()
         this.state = { consent: false }
-        this.pause('consent')
+        this.launched = false
+        // Turned off for another reason, it stays off for that one after a later yes.
+        if (this.paused === null) this.pause('consent')
       } else {
         this.state.consent = true
         if (this.paused === 'consent') this.resume()
@@ -251,13 +254,8 @@ export class InvisitClient {
       this.state.consent = true
       this.save()
     }
-    if ((this.state.consent ?? options.consent ?? true) === false && this.paused === null) {
-      this.paused = 'consent'
-    }
-
-    if (this.paused === null) await this.launch(options, launchMs)
-    this.ready = true
-    for (const call of this.held.splice(0)) call()
+    if (!this.consented() && this.paused === null) this.paused = 'consent'
+    await this.begin(options, launchMs)
 
     this.unsubscribe.push(this.runtime.onAppState((next) => this.onAppState(next)))
     const reconnect = this.runtime.onReconnect?.(() => this.delivery?.reconnected())
@@ -267,8 +265,22 @@ export class InvisitClient {
         this.runtime.onUncaughtError((error, fatal) => this.onCrash(error, fatal)),
       )
     }
-    if (this.paused === null) this.delivery!.start()
     if (this.endpoint) void this.refreshConfig(this.endpoint)
+  }
+
+  /* Records the launch unless this run already did, then runs the calls held meanwhile. */
+  private async begin(options: InvisitOptions, launchMs: number): Promise<void> {
+    if (this.paused === null && !this.launched) {
+      this.ready = false
+      await this.launch(options, launchMs)
+    }
+    this.ready = true
+    const decided = this.earlyConsent
+    this.earlyConsent = undefined
+    if (decided === false) this.held.length = 0
+    if (decided !== undefined) this.setConsent(decided)
+    for (const call of this.held.splice(0)) call()
+    if (this.paused === null) this.delivery?.start()
   }
 
   private async launch(options: InvisitOptions, launchMs: number): Promise<void> {
@@ -277,6 +289,7 @@ export class InvisitClient {
     if (created !== null && launchMs - created > INSTALL_MAX_AGE_MS) delete this.state.installId
     if (this.identityMode() === 'install' && this.state.installId === undefined) {
       const adopted = await adoptPhaseInstall(this.storage())
+      if (this.earlyConsent === false) return
       this.state.installId = adopted ?? uuidv7(launchMs)
       // An expired id renewed is the same app on the same device, not a new install.
       installed = adopted === null && this.state.app === undefined
@@ -295,7 +308,8 @@ export class InvisitClient {
       for (const event of events) this.capture(event, launchMs)
     }
     this.state.app = { version, ...(build ? { build } : {}) }
-    this.state.running = true
+    this.state.running = this.appState === 'active'
+    this.launched = true
     this.save()
   }
 
@@ -352,7 +366,10 @@ export class InvisitClient {
       intervalMs: config.flush_interval_seconds * 1_000,
       batchEvents: config.max_batch_events,
     })
-    if (this.paused === 'remote' || this.paused === 'dormant') this.resume()
+    if (this.paused === 'remote' || this.paused === 'dormant') {
+      if (this.consented()) this.resume()
+      else this.pause('consent')
+    }
   }
 
   private pause(reason: Paused): void {
@@ -362,7 +379,15 @@ export class InvisitClient {
 
   private resume(): void {
     this.paused = null
-    if (this.ready) this.delivery?.start()
+    if (!this.ready || this.options === null) return
+    void this.begin(this.options, this.runtime.now()).catch((error: unknown) => {
+      this.log('warn', `invisit could not start: ${String(error)}`)
+    })
+  }
+
+  /* A decision stored by setConsent outlives the options the app starts with. */
+  private consented(): boolean {
+    return (this.state.consent ?? this.options?.consent ?? true) === true
   }
 
   /* Runs now, or once the stored state is loaded, with the time the call was made. */

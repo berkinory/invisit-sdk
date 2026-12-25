@@ -156,11 +156,17 @@ export function openOverlay(strict: boolean): void {
   const root = h(doc, 'div', { class: 'root' }, [layers, ...hover.nodes])
   shadow.append(h(doc, 'style', {}, [OVERLAY_CSS]), root)
 
-  const carried = overlaySession.window
+  const viewOf = ({
+    interval,
+    window,
+    device,
+  }: OverlaySession): Pick<ViewState, 'interval' | 'window' | 'device'> => ({
+    interval: window ? (interval ?? 'custom') : '30d',
+    window: window ?? (embedded ? null : windowFor('30d', new Date())),
+    device: device ?? deviceFor(win.innerWidth),
+  })
   const state: ViewState = {
-    interval: carried ? (overlaySession.interval ?? 'custom') : '30d',
-    window: carried ?? (embedded ? null : windowFor('30d', new Date())),
-    device: overlaySession.device ?? deviceFor(win.innerWidth),
+    ...viewOf(overlaySession),
     collapsed: false,
     status: 'loading',
     scroll: false,
@@ -184,6 +190,11 @@ export function openOverlay(strict: boolean): void {
     const next = takeSession(win, strict, overlaySession)
     if (next === null || next.token === overlaySession?.token) return
     overlaySession = next
+    // A framed link only renews the token: the dashboard sent the dates in a message.
+    if (!embedded) {
+      Object.assign(state, viewOf(next))
+      deviceChosen = next.device !== null
+    }
     void load()
   }
 

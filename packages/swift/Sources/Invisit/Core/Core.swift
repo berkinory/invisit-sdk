@@ -158,7 +158,7 @@ actor Core {
             state.consent = true
             if paused == .consent {
                 paused = nil
-                if let cached = state.config { apply(cached.config) }
+                if let cached = state.config { apply(cached.config, launchedAt: launchedAt) }
                 if paused == nil {
                     if !launched { launch(at: launchedAt) }
                     for call in calls { call() }

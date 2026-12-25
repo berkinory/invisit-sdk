@@ -97,15 +97,14 @@ export async function loadTrackerConfig(
   deps: ConfigLoaderDeps,
 ): Promise<TrackerConfigPatch | null> {
   const cached = readCache(deps.storage, deps.siteId)
+  const known = cached && (cached.gone ? DISABLED_PATCH : toRuntimeConfig(cached.body))
 
-  if (cached?.gone === true) {
-    if (deps.now() - cached.at < SITE_GONE_TTL_MS) return DISABLED_PATCH
-  } else if (cached && deps.now() - cached.at < CONFIG_CACHE_TTL_MS) {
-    return toRuntimeConfig(cached.body)
+  if (cached && deps.now() - cached.at < (cached.gone ? SITE_GONE_TTL_MS : CONFIG_CACHE_TTL_MS)) {
+    return known
   }
 
   const fetchImpl = deps.fetchImpl
-  if (!fetchImpl) return cached ? toRuntimeConfig(cached.body) : null
+  if (!fetchImpl) return known
 
   const url = `${deps.collectorUrl.replace(/\/+$/, '')}/v1/tracker/config?site=${encodeURIComponent(
     deps.siteId,
@@ -121,7 +120,7 @@ export async function loadTrackerConfig(
 
     if (response.status === 304 && cached) {
       deps.storage.set(CONFIG_KEY, JSON.stringify({ ...cached, at: deps.now() }))
-      return toRuntimeConfig(cached.body)
+      return known
     }
 
     if (response.status === 404) {
@@ -139,7 +138,7 @@ export async function loadTrackerConfig(
       return DISABLED_PATCH
     }
 
-    if (!response.ok) return cached ? toRuntimeConfig(cached.body) : null
+    if (!response.ok) return known
 
     const body = (await response.json()) as TrackerConfigResponse
     deps.storage.set(
@@ -153,6 +152,6 @@ export async function loadTrackerConfig(
     )
     return toRuntimeConfig(body)
   } catch {
-    return cached ? toRuntimeConfig(cached.body) : null
+    return known
   }
 }

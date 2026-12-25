@@ -153,7 +153,7 @@ function createFeedback() {
     }
     const current = deps
     const openedAt = Date.now()
-    panel = el('div', { class: 'p', role: 'dialog', 'aria-labelledby': 'ft' })
+    const opened = (panel = el('div', { class: 'p', role: 'dialog', 'aria-labelledby': 'ft' }))
     const head = el('div', { class: 'h' })
     const title = el('h2', { class: 't', id: 'ft' })
     title.textContent = text(current.settings.prompt, 'Send us feedback')
@@ -228,7 +228,8 @@ function createFeedback() {
     }
 
     const done = (): void => {
-      if (!panel) return
+      // Closed while sending, and maybe opened again for another message.
+      if (panel !== opened) return
       const thanks = el('div', { class: 'd f', role: 'status' }, DONE)
       const line = el('b')
       line.textContent = 'Thanks, we got it.'

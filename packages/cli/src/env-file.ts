@@ -10,9 +10,14 @@ export type EnvResult =
   | { readonly kind: 'present'; readonly file: string; readonly value: string }
   | { readonly kind: 'write'; readonly change: FileChange }
 
+/** The value the key ends up with (the last line that sets it), or null when that is empty. */
 function valueOf(source: string, key: string): string | null {
-  const match = new RegExp(`^\\s*(?:export\\s+)?${key}\\s*=\\s*(.*)$`, 'm').exec(source)
-  return match ? (match[1] ?? '').trim().replace(/^(['"])(.*)\1$/, '$2') : null
+  const lines = source.matchAll(
+    new RegExp(`^[^\\S\\n]*(?:export[^\\S\\n]+)?${key}[^\\S\\n]*=(.*)$`, 'gm'),
+  )
+  const value = [...lines].at(-1)?.[1] ?? ''
+  const bare = value.replace(/(^|\s)#.*$/, '').trim()
+  return bare.replace(/^(['"])(.*)\1$/, '$2') || null
 }
 
 /**

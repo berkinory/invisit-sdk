@@ -107,8 +107,9 @@ extension Core {
         apply(next.config)
     }
 
-    /* enabled false, or a retired SDK release: drop the queue and collect nothing. */
-    func apply(_ config: RemoteConfig) {
+    /* enabled false, or a retired SDK release: drop the queue and collect nothing. `launchedAt` is
+       when the app launched, for a launch that waited for consent. */
+    func apply(_ config: RemoteConfig, launchedAt: Date? = nil) {
         let minimum = config.minSdkVersions[SDK.name]
         let dormant = minimum.map { isOlderVersion(SDK.version, than: $0) } ?? false
         if !config.enabled || dormant {
@@ -125,7 +126,7 @@ extension Core {
         batchEvents = configuredBatchEvents
         if paused == .remote || paused == .dormant { paused = consented ? nil : .consent }
         guard ready, paused == nil else { return }
-        if !launched { launch(at: runtime.now()) }
+        if !launched { launch(at: launchedAt ?? runtime.now()) }
         startDelivery()
     }
 }

@@ -1,7 +1,7 @@
 import { editFile, manual, type Plan } from '../ops.ts'
 import type { Project } from '../project.ts'
 import { detectStyle, insertAtAnchor, quoted, reindent } from '../source.ts'
-import { scriptTagOps } from './html.ts'
+import { scriptTagPlan } from './html.ts'
 
 /* Astro: a <script> in the base layout, which Astro bundles and runs in the browser. It goes at
    the end of <head>, so it is on every page that layout renders. */
@@ -19,9 +19,7 @@ function astroDocument(project: Project): string[] {
 export function planAstro(project: Project, id: string, tag: boolean): Plan {
   const documents = astroDocument(project)
   const label = 'Astro'
-  if (tag && documents.length > 0) {
-    return { label, ops: scriptTagOps(project, documents, id), usesPackage: false }
-  }
+  if (tag) return scriptTagPlan(label, project, documents, id)
   const file = documents.length === 1 ? documents[0]! : 'src/layouts/Layout.astro'
   const style = detectStyle(project.read(file) ?? '')
   const script = reindent(

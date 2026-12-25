@@ -16,12 +16,21 @@ function patterns(project: Project): string[] {
       : 'packages' in declared
         ? (declared.packages ?? [])
         : (declared as readonly string[])
-  const yaml = project.read('pnpm-workspace.yaml') ?? ''
-  const block = /^packages:\s*\n((?:[ \t]+-.*\n?|[ \t]*#.*\n?|\s*\n)*)/m.exec(yaml)?.[1] ?? ''
-  const fromPnpm = [...block.matchAll(/^[ \t]+-[ \t]*['"]?([^'"\n#]+?)['"]?[ \t]*$/gm)].map(
-    (m) => m[1] ?? '',
-  )
+  const fromPnpm = pnpmPackages(project.read('pnpm-workspace.yaml') ?? '')
   return [...fromPackage, ...fromPnpm].filter((p) => p && !p.startsWith('!'))
+}
+
+/* The `packages` list of pnpm-workspace.yaml, one entry per line or all in brackets. */
+function pnpmPackages(yaml: string): string[] {
+  const source = yaml.replace(/(^|\s)#.*$/gm, '$1')
+  const list =
+    /^packages:\s*\[([^\]]*)\]/m.exec(source)?.[1]?.split(',') ??
+    /^packages:\s*\n((?:[ \t]*-[ \t].*\n?|\s*\n)*)/m
+      .exec(source)?.[1]
+      ?.split('\n')
+      .map((line) => line.replace(/^\s*-/, '')) ??
+    []
+  return list.map((entry) => entry.trim().replace(/^(['"])(.*)\1$/, '$2'))
 }
 
 function expand(project: Project, pattern: string): string[] {

@@ -1,5 +1,12 @@
 # invisit for Swift
 
+## Unreleased
+
+### Fixed
+
+- With `consent: .pending`, the launch keeps its own time when consent is granted, so the first visit is one session instead of two.
+- A very long `Retry-After` from a server or proxy no longer crashes the app. The wait is capped at 71 hours, the age at which queued events are dropped.
+
 ## 0.1.0 (2026-12-18)
 
 ### Added

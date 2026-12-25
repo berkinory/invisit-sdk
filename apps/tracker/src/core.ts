@@ -314,6 +314,7 @@ export function createTracker(options: TrackerOptions): Tracker {
 
   const emitPageview = (referrer: string, page = currentPage()): void => {
     if (!page) return
+    pendingView = undefined
     lastPageExcluded = excludedPath()
     lastPageUrl = page.url
     lastPage = page
@@ -434,9 +435,8 @@ export function createTracker(options: TrackerOptions): Tracker {
     const title = doc?.title
     const observer = doc && new win.MutationObserver(() => doc.title !== title && send())
     const send = (): void => {
-      if (pendingView !== send) return
-      pendingView = undefined
       observer?.disconnect()
+      if (pendingView !== send) return
       const settled = currentPage()
       emitPageview(referrer, settled?.url === page.url ? settled : page)
     }

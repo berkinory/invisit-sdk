@@ -27,6 +27,8 @@ export interface Batch {
   readonly context: BatchContext
   readonly events: readonly AppEvent[]
   readonly dropped: Readonly<Dropped>
+  /* How often the queue had been cleared when the batch was taken. */
+  readonly clears: number
 }
 
 /* Events waiting to be sent, kept across launches. Every change is in memory at once and written
@@ -38,6 +40,7 @@ export class EventQueue {
   private timer: ReturnType<typeof setTimeout> | null = null
   private writing: Promise<void> = Promise.resolve()
   private seq = 0
+  private clears = 0
   private readonly storage: KeyValueStorage
   private readonly onError: (error: unknown) => void
 
@@ -89,15 +92,23 @@ export class EventQueue {
       events.push(item.event)
       bytes += size
     }
-    return { context: this.contexts[first.ctx]!, events, dropped: { ...this.dropped } }
+    return {
+      context: this.contexts[first.ctx]!,
+      events,
+      dropped: { ...this.dropped },
+      clears: this.clears,
+    }
   }
 
   /* Removes what a batch carried, and the drop counts it reported. */
   settle(batch: Batch): void {
     const sent = new Set(batch.events.map((event) => event.event_id))
     this.events = this.events.filter((item) => !sent.has(item.event.event_id))
-    this.dropped.overflow -= batch.dropped.overflow
-    this.dropped.expired -= batch.dropped.expired
+    // A clear since then already removed the counts this batch reported.
+    if (batch.clears === this.clears) {
+      this.dropped.overflow -= batch.dropped.overflow
+      this.dropped.expired -= batch.dropped.expired
+    }
     this.schedule()
   }
 
@@ -105,6 +116,7 @@ export class EventQueue {
     this.events = []
     this.contexts = {}
     this.dropped = { overflow: 0, expired: 0 }
+    this.clears += 1
     this.schedule()
   }
 
