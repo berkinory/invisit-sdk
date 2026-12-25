@@ -9,6 +9,7 @@
 ### Fixed
 
 - iPads count as tablets running iPadOS. Safari on iPad asks for desktop sites by default and sends the same user agent as a Mac, so these visits used to show up as desktop and macOS.
+- Property keys and query parameters that only contain a sensitive word, such as `author`, `passengers`, `compass`, `max_tokens` or `session_count`, are no longer dropped.
 
 ## 0.6.1 (2026-11-10)
 

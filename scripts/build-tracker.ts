@@ -27,7 +27,9 @@ const BUNDLES: { entry: string; file: string; budgets: Sizes }[] = [
   {
     entry: 'rules-browser.ts',
     file: 'invisit-rules.js',
-    budgets: { raw: 3_776, gzip: 1_856, brotli: 1_680 },
+    // Raised 2026-12-25 from 3,776 / 1,856 / 1,680 to keep properties like author and max_tokens,
+    // whose names only contain a sensitive word: measured 3,952 / 1,942 / 1,759.
+    budgets: { raw: 3_968, gzip: 1_952, brotli: 1_776 },
   },
   {
     entry: 'extras-browser.ts',

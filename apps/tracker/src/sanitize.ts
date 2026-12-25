@@ -34,6 +34,10 @@ export const DEFAULT_REDACT_QUERY_KEYS: readonly string[] = [
 ]
 
 const SENSITIVE_KEY_PATTERN = /(pass(word|wd)?|secret|token|auth|session|email|phone|credential)/i
+/* Words that only contain a sensitive one: author, passengers, compass, max_tokens, session_count.
+   Kept the same in packages/domain/src/event-sanitize.ts. */
+const HARMLESS_KEY_PATTERN =
+  /author(?!i[sz])|pass(?:eng|age|ed|ing|ion|ive)|compass(?!w)|(?:max|min|total|input|output|prompt|completion)[_.-]?tokens|(?:session|token)s?[_.-]?(?:count|duration|length)/g
 const EMAIL_PATTERN = /[\w.+-]+@[\w-]+\.[\w.-]{2,}/g
 const DIGIT_RUN_PATTERN = /\d[\d\s().+-]{6,}\d/g
 
@@ -66,7 +70,7 @@ function isRedactedKey(key: string, extra: readonly string[]): boolean {
   const normalized = key.toLowerCase()
   if (DEFAULT_REDACT_QUERY_KEYS.indexOf(normalized) !== -1) return true
   if (extra.indexOf(normalized) !== -1) return true
-  return SENSITIVE_KEY_PATTERN.test(normalized)
+  return SENSITIVE_KEY_PATTERN.test(normalized.replace(HARMLESS_KEY_PATTERN, '_'))
 }
 
 export function sanitizeUrl(rawUrl: string, redactQueryKeys: readonly string[] = []): string {
