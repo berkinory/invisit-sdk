@@ -6,7 +6,6 @@
   "type": "module",
   "description": "Dependency-free browser tracker source and build output.",
   "exports": {
-    ".": "./src/index.ts",
     "./*": "./src/*.ts"
   }
 }

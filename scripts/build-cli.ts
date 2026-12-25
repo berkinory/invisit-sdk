@@ -12,7 +12,7 @@ const { version } = (await Bun.file(join(PACKAGE_DIR, 'package.json')).json()) a
 }
 
 await rm(OUT_DIR, { recursive: true, force: true })
-const result = await Bun.build({
+await Bun.build({
   entrypoints: [join(PACKAGE_DIR, 'src', 'main.ts')],
   outdir: OUT_DIR,
   target: 'node',
@@ -21,8 +21,6 @@ const result = await Bun.build({
   banner: '#!/usr/bin/env node',
   define: { VERSION: JSON.stringify(version) },
 })
-if (!result.success) throw new AggregateError(result.logs, 'invisit CLI did not build')
-
 const code = await Bun.file(OUT).text()
 // Zero runtime dependencies: anything but a node: builtin would be missing under npx.
 const foreign = [...code.matchAll(/\bfrom\s*["']([^"']+)["']/g)]

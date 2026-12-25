@@ -17,7 +17,6 @@ color:var(--ink);font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:
 .layer[hidden],[hidden]{display:none!important}
 canvas.layer{opacity:.6}
 canvas.layer.fixed{position:fixed}
-.scroll{position:absolute;top:0;left:0;pointer-events:none}
 .rail{position:absolute;top:0;right:0;bottom:0;width:6px;opacity:.9}
 .mark-line{position:absolute;left:0;right:6px;height:0;border-top:1px dashed rgba(58,51,232,.55)}
 .mark-line.fold{border-top:1.5px solid var(--primary)}

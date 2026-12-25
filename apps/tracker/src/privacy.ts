@@ -42,8 +42,6 @@ export function readDnt(host: PrivacyHost): boolean {
 }
 
 export function createPrivacyGate(host: PrivacyHost, storage: SafeStorage, policy: PrivacyPolicy) {
-  let current: PrivacyPolicy = policy
-
   const readConsent = (): ConsentState => {
     const stored = storage.get(CONSENT_KEY)
     return stored === 'granted' || stored === 'denied' ? stored : 'unknown'
@@ -59,21 +57,13 @@ export function createPrivacyGate(host: PrivacyHost, storage: SafeStorage, polic
       else storage.set(CONSENT_KEY, state)
     },
 
-    setPolicy(next: PrivacyPolicy): void {
-      current = next
-    },
-
-    policy(): PrivacyPolicy {
-      return current
-    },
-
     mayCollect(): boolean {
       const signals = this.signals()
 
       if (signals.consent === 'denied') return false
-      if (current.respectGpc && signals.gpc) return false
-      if (current.respectDnt && signals.dnt) return false
-      if (current.requireConsent && signals.consent !== 'granted') return false
+      if (policy.respectGpc && signals.gpc) return false
+      if (policy.respectDnt && signals.dnt) return false
+      if (policy.requireConsent && signals.consent !== 'granted') return false
       return true
     },
   }

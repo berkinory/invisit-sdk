@@ -220,9 +220,7 @@ export function createTransport(deps: TransportDeps) {
     let delivered = false
     try {
       delivered = beaconImpl(eventsUrl, payload)
-    } catch {
-      delivered = false
-    }
+    } catch {}
     if (!delivered) requeue(events, 'beacon_refused')
   }
 
@@ -272,10 +270,6 @@ export function createTransport(deps: TransportDeps) {
 
     flush,
     cancelPending,
-
-    pending(): number {
-      return buffer.length
-    },
 
     sendHeartbeat(payload: Omit<HeartbeatBody, 'schema_version' | 'site_id' | 'sent_at'>) {
       if (!maySend() || deps.held?.() === true) return

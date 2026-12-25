@@ -9,7 +9,7 @@ import {
 } from './data.ts'
 import { formatCount, h, icon, plural } from './dom.ts'
 
-export type Status = 'loading' | 'ready' | 'error' | 'expired'
+type Status = 'loading' | 'ready' | 'error' | 'expired'
 
 export interface ViewState {
   interval: Interval
@@ -22,14 +22,14 @@ export interface ViewState {
   missing: number
 }
 
-export interface ToolbarActions {
+interface ToolbarActions {
   readonly set: (patch: Partial<ViewState>) => void
   readonly retry: () => void
   readonly close: () => void
   readonly viewportDevice: () => Device
 }
 
-export const MARK =
+const MARK =
   'M213.12 39.25A43.7 43.7 0 0 1 298.88 39.25A30 30 0 0 0 348.71 55.45A43.7 43.7 0 0 1 418.09 105.85A30 30 0 0 0 448.89 148.24A43.7 43.7 0 0 1 475.39 229.8A30 30 0 0 0 475.39 282.2A43.7 43.7 0 0 1 448.89 363.76A30 30 0 0 0 418.09 406.15A43.7 43.7 0 0 1 348.71 456.55A30 30 0 0 0 298.88 472.75A43.7 43.7 0 0 1 213.12 472.75A30 30 0 0 0 163.29 456.55A43.7 43.7 0 0 1 93.91 406.15A30 30 0 0 0 63.11 363.76A43.7 43.7 0 0 1 36.61 282.2A30 30 0 0 0 36.61 229.8A43.7 43.7 0 0 1 63.11 148.24A30 30 0 0 0 93.91 105.85A43.7 43.7 0 0 1 163.29 55.45A30 30 0 0 0 213.12 39.25ZM342 114a54 54 0 1 0 0 108a54 54 0 1 0 0 -108Z'
 
 const ICONS = {
@@ -67,27 +67,6 @@ export function createToolbar(doc: Document, actions: ToolbarActions) {
   }
 
   let view: ViewState
-  const segment = <K extends 'device'>(
-    key: K,
-    group: string,
-    options: readonly [ViewState[K], string, (Node | string)[]][],
-    className = '',
-  ): HTMLElement =>
-    h(
-      doc,
-      'div',
-      { class: `seg ${className}`, role: 'group', 'aria-label': group },
-      options.map(([value, label, content]) =>
-        toggle(
-          label,
-          content,
-          () => view[key] === value,
-          () => actions.set({ [key]: value } as Partial<ViewState>),
-          content.length === 1 && typeof content[0] !== 'string' ? 'icon' : '',
-        ),
-      ),
-    )
-
   const brand = (): HTMLElement => {
     const mark = icon(doc, MARK, 18, '0 0 512 512')
     mark.querySelector('path')?.setAttribute('fill-rule', 'evenodd')
@@ -108,35 +87,18 @@ export function createToolbar(doc: Document, actions: ToolbarActions) {
     'Scroll depth',
   ])
   scrollToggle.addEventListener('click', () => actions.set({ scroll: !view.scroll }))
-  const closeButton = (): HTMLElement => {
-    const button = h(
-      doc,
-      'button',
-      {
-        type: 'button',
-        class: 'icon',
-        'aria-label': 'Close heatmap (Esc)',
-        title: 'Close heatmap (Esc)',
-      },
-      [icon(doc, ICONS.close)],
-    )
-    button.addEventListener('click', actions.close)
+  const iconButton = (title: string, path: string, onPress: () => void): HTMLElement => {
+    const button = h(doc, 'button', { type: 'button', class: 'icon', 'aria-label': title, title }, [
+      icon(doc, path),
+    ])
+    button.addEventListener('click', onPress)
     return button
   }
-  const collapse = h(
-    doc,
-    'button',
-    { type: 'button', class: 'icon', 'aria-label': 'Collapse toolbar', title: 'Collapse toolbar' },
-    [icon(doc, ICONS.down)],
+  const closeButton = () => iconButton('Close heatmap (Esc)', ICONS.close, actions.close)
+  const collapse = iconButton('Collapse toolbar', ICONS.down, () =>
+    actions.set({ collapsed: true }),
   )
-  collapse.addEventListener('click', () => actions.set({ collapsed: true }))
-  const expand = h(
-    doc,
-    'button',
-    { type: 'button', class: 'icon', 'aria-label': 'Expand toolbar', title: 'Expand toolbar' },
-    [icon(doc, ICONS.up)],
-  )
-  expand.addEventListener('click', () => actions.set({ collapsed: false }))
+  const expand = iconButton('Expand toolbar', ICONS.up, () => actions.set({ collapsed: false }))
 
   const sep = (): HTMLElement => h(doc, 'span', { class: 'sep', 'aria-hidden': 'true' })
   const bar = h(
@@ -147,11 +109,18 @@ export function createToolbar(doc: Document, actions: ToolbarActions) {
       brand(),
       sep(),
       intervals,
-      segment(
-        'device',
-        'Device',
-        DEVICES.map(
-          (device) => [device, DEVICE_LABEL[device], [icon(doc, ICONS[device])]] as const,
+      h(
+        doc,
+        'div',
+        { class: 'seg', role: 'group', 'aria-label': 'Device' },
+        DEVICES.map((device) =>
+          toggle(
+            DEVICE_LABEL[device],
+            [icon(doc, ICONS[device])],
+            () => view.device === device,
+            () => actions.set({ device }),
+            'icon',
+          ),
         ),
       ),
       scrollToggle,

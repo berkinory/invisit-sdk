@@ -1,12 +1,11 @@
 const MAX_DEPTH = 6
-export const CLICK_SELECTOR_MAX_LENGTH = 200
+const CLICK_SELECTOR_MAX_LENGTH = 200
 
 // Ids minted by frameworks or build tools change between deploys and would
 // orphan every stored click, so only hand-written-looking ids anchor a path.
 const GENERATED_ID = /\d{3}|[:«»]|^_r_|(?=[\da-f]{8})[\da-f]*\d/i
 
-export const isStableId = (id: string): boolean =>
-  id !== '' && id.length <= 48 && !GENERATED_ID.test(id)
+const isStableId = (id: string): boolean => id !== '' && id.length <= 48 && !GENERATED_ID.test(id)
 
 const anchorOf = (el: Element, doc: Document): string | null => {
   const custom = el.getAttribute('data-invisit-id')

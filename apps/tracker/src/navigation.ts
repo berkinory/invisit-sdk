@@ -1,7 +1,5 @@
 export interface NavigationDeps {
-  readonly window: Pick<Window, 'addEventListener' | 'removeEventListener'> & {
-    history?: History
-  }
+  readonly window: Pick<Window, 'addEventListener' | 'removeEventListener' | 'history'>
   /* Runs before pushState changes the address. Routers also call replaceState while a page is
      settling (Squarespace right after popstate), so that one does not count as leaving. */
   readonly onBeforeNavigate?: () => void

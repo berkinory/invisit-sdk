@@ -10,14 +10,6 @@ interface StubFunction {
   q?: QueuedCall[]
 }
 
-export type InstallOutcome = 'installed' | 'drained_stub' | 'namespace_conflict'
-
-export interface InstallResult {
-  readonly tracker: Tracker
-  readonly namespace: 'invisit' | 'invisitAnalytics'
-  readonly outcome: InstallOutcome
-}
-
 function isOurStub(candidate: unknown): candidate is StubFunction {
   return typeof candidate === 'function' && Array.isArray((candidate as StubFunction).q)
 }
@@ -48,10 +40,7 @@ export function applyQueued(tracker: object, queued: readonly QueuedCall[]): voi
   }
 }
 
-export function installTracker(
-  win: Window & typeof globalThis,
-  options: TrackerOptions,
-): InstallResult {
+export function installTracker(win: Window & typeof globalThis, options: TrackerOptions): Tracker {
   const existing = (win as unknown as Record<string, unknown>)['invisit']
   const conflict = isForeign(existing)
 
@@ -73,7 +62,7 @@ export function installTracker(
   if (isOurStub(existing)) {
     applyQueued(tracker, existing.q ?? [])
     ;(win as unknown as Record<string, unknown>)['invisit'] = tracker
-    return { tracker, namespace: 'invisit', outcome: 'drained_stub' }
+    return tracker
   }
 
   if (conflict) {
@@ -81,11 +70,11 @@ export function installTracker(
     win.console?.warn?.(
       '[invisit] window.invisit already belongs to another script; invisit installed as window.invisitAnalytics',
     )
-    return { tracker, namespace: 'invisitAnalytics', outcome: 'namespace_conflict' }
+    return tracker
   }
 
   ;(win as unknown as Record<string, unknown>)['invisit'] = tracker
-  return { tracker, namespace: 'invisit', outcome: 'installed' }
+  return tracker
 }
 
 export type TrackerStartOptions = Pick<

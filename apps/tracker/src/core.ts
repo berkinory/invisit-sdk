@@ -502,8 +502,6 @@ export function createTracker(options: TrackerOptions): Tracker {
     reportVitalsAndFlush(true)
   }
 
-  const onPageHide = (): void => leave()
-
   const startSignals = (ready = false): void => {
     if (!mayCollect()) transport.cancelPending()
     signals.update(ready)
@@ -526,7 +524,7 @@ export function createTracker(options: TrackerOptions): Tracker {
     links.start()
 
     navigation.start()
-    win.addEventListener('pagehide', onPageHide)
+    win.addEventListener('pagehide', leave)
     win.addEventListener('pageshow', onPageShow)
     win.addEventListener('storage', onStorage)
     doc?.addEventListener('visibilitychange', onVisibility)
@@ -619,7 +617,7 @@ export function createTracker(options: TrackerOptions): Tracker {
       links.stop()
       navigation.stop()
       errorWatch?.stop()
-      win.removeEventListener('pagehide', onPageHide)
+      win.removeEventListener('pagehide', leave)
       win.removeEventListener('pageshow', onPageShow)
       win.removeEventListener('storage', onStorage)
       doc?.removeEventListener('visibilitychange', onVisibility)

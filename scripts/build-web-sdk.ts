@@ -30,8 +30,6 @@ const result = await Bun.build({
   minify: true,
   naming: { entry: '[name].js', chunk: 'chunk-[hash].js' },
 })
-if (!result.success) throw new AggregateError(result.logs, '@invisitdev/web did not build')
-
 for (const output of result.outputs) {
   const name = output.path.replace(/^\.\//, '')
   const minified = minifySync(name, await output.text(), {

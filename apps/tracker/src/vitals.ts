@@ -22,13 +22,13 @@ export interface ObserverHost {
   document?: { visibilityState?: DocumentVisibilityState; prerendering?: boolean }
 }
 
-export interface WebVitalsDeps {
+interface WebVitalsDeps {
   readonly host: ObserverHost
   readonly emit: (payload: WebVitalPayload) => void
   readonly since?: number
 }
 
-const THRESHOLDS: Record<string, readonly [number, number]> = {
+const THRESHOLDS: Record<WebVitalPayload['metric'], readonly [number, number]> = {
   LCP: [2_500, 4_000],
   CLS: [0.1, 0.25],
   INP: [200, 500],
@@ -36,9 +36,8 @@ const THRESHOLDS: Record<string, readonly [number, number]> = {
   TTFB: [800, 1_800],
 }
 
-function rate(metric: string, value: number): WebVitalPayload['rating'] {
+function rate(metric: WebVitalPayload['metric'], value: number): WebVitalPayload['rating'] {
   const threshold = THRESHOLDS[metric]
-  if (!threshold) return undefined
   if (value <= threshold[0]) return 'good'
   return value <= threshold[1] ? 'needs-improvement' : 'poor'
 }
@@ -46,7 +45,7 @@ function rate(metric: string, value: number): WebVitalPayload['rating'] {
 export function createWebVitals(deps: WebVitalsDeps) {
   const observers: { disconnect(): void; takeRecords?(): PerformanceEntry[] }[] = []
   const handlers: ((entries: PerformanceEntry[]) => void)[] = []
-  const measured = new Map<string, number>()
+  const measured = new Map<WebVitalPayload['metric'], number>()
   let reported = false
 
   let clsValue = 0

@@ -1,4 +1,5 @@
 import { OVERLAY_HASH, OVERLAY_KEY } from '../constants.ts'
+import { deviceStorage, safeStorage, type SafeStorage } from '../storage.ts'
 import { createNavigation } from '../navigation.ts'
 import {
   DEVICES,
@@ -52,13 +53,8 @@ const intervalOf = (value: unknown): Interval | null =>
 const windowOf = (from: unknown, to: unknown): TimeWindow | null =>
   typeof from === 'string' && typeof to === 'string' && from && to ? { from, to } : null
 
-const session = (strict: boolean): Storage | null => {
-  try {
-    return strict ? null : globalThis.sessionStorage
-  } catch {
-    return null
-  }
-}
+const session = (strict: boolean): SafeStorage =>
+  safeStorage(strict ? null : deviceStorage(globalThis, 'sessionStorage'))
 
 const httpOrigin = (raw: string): string | null => {
   try {
@@ -71,7 +67,7 @@ const httpOrigin = (raw: string): string | null => {
 
 const stored = (strict: boolean): OverlaySession | null => {
   try {
-    const parsed = JSON.parse(session(strict)?.getItem(OVERLAY_KEY) ?? 'null') as unknown
+    const parsed = JSON.parse(session(strict).get(OVERLAY_KEY) ?? 'null') as unknown
     if (parsed === null || typeof parsed !== 'object') return null
     const { token, api, embed, dashboard, interval, window, device } = parsed as Record<
       string,
@@ -132,9 +128,7 @@ function takeSession(
     window: windowOf(params['invisit-from'], params['invisit-to']),
     device: deviceOf(params['invisit-device']),
   }
-  try {
-    session(strict)?.setItem(OVERLAY_KEY, JSON.stringify(next))
-  } catch {}
+  session(strict).set(OVERLAY_KEY, JSON.stringify(next))
   return next
 }
 
@@ -180,11 +174,7 @@ export function openOverlay(strict: boolean): void {
   let frame = 0
   let debounce = 0
 
-  const forget = (): void => {
-    try {
-      session(strict)?.removeItem(OVERLAY_KEY)
-    } catch {}
-  }
+  const forget = (): void => session(strict).remove(OVERLAY_KEY)
 
   const onHash = (): void => {
     const next = takeSession(win, strict, overlaySession)
@@ -254,7 +244,7 @@ export function openOverlay(strict: boolean): void {
       heat.draw(points, width, height)
       scroll.draw(state.scroll ? data.scroll : null, width, height)
     }
-    hover.set(elements, data?.totals.clicks ?? 0, true)
+    hover.set(elements, data?.totals.clicks ?? 0)
     state.missing = missing
     toolbar.render(state)
     embed?.send(state)

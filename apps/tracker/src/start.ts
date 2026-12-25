@@ -59,7 +59,7 @@ export function startTracker(
 
   const localStore = strict ? memoryStorage() : safeStorage(deviceStorage(win, 'localStorage'))
   if (!strict) {
-    const ignore = resolveIgnore(localStore, win.location?.hash ?? '')
+    const ignore = resolveIgnore(localStore, win.location.hash)
     const changed = ignore.changed
     if (changed) loadChunk('notices', (notices) => notices.showIgnoreNotice(doc, changed))
     if (ignore.ignored) return
@@ -111,7 +111,7 @@ export function startTracker(
   let hostWarned = false
   const guardHost = (config: TrackerConfigPatch): TrackerConfigPatch => {
     const allowedDomains = config.allowedDomains
-    const hostname = win.location?.hostname ?? ''
+    const hostname = win.location.hostname
 
     if (!allowedDomains || allowedDomains.length === 0) return config
     if (isHostAllowed(hostname, allowedDomains)) return config
@@ -121,7 +121,7 @@ export function startTracker(
       loadChunk('notices', (notices) =>
         win.console?.warn?.(
           notices.unallowedHostMessage({
-            host: win.location?.host ?? hostname,
+            host: win.location.host ?? hostname,
             allowedDomains,
           }),
         ),
@@ -131,7 +131,7 @@ export function startTracker(
     return { ...config, disabled: true }
   }
 
-  const { tracker } = installTracker(win, {
+  const tracker = installTracker(win, {
     ...options,
     ...fetchDeps,
     ...beaconDeps,

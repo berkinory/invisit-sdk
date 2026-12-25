@@ -9,18 +9,6 @@ const OUT_DIR = join(import.meta.dir, '..', 'apps', 'tracker', 'bundle')
 type Sizes = { raw: number; gzip: number; brotli: number }
 
 const BUNDLES: { entry: string; file: string; budgets: Sizes }[] = [
-  // Raised 2026-11-03 from 20,992 / 8,768 / 7,936 for page views that wait for the router's
-  // title, the automation check, the page view sent on consent and own-subdomain links: measured
-  // 20,900 / 8,836 / 7,974. Raised 2026-11-04 for pageUrl and handing it to the click chunk:
-  // measured 21,028 / 8,901 / 8,050. Raised 2026-11-04 for holding events until the site's
-  // settings arrive, so a host they turn away sends nothing: measured 21,181 / 8,960 / 8,090.
-  // Raised 2026-11-05 for visitId() (revenue attribution) and dropping a short link's click
-  // from the address bar: measured 21,565 / 9,127 / 8,239.
-  // Raised 2026-11-06 for naming a refusal in debug output: measured 22,309 / 9,423 / 8,533.
-  // Raised 2026-11-07 for the error listeners, which must run before anything else can fail:
-  // measured 22,905 / 9,668 / 8,734.
-  // Raised 2026-11-07 for idle tabs, which stop counting as online and must not stretch a visit:
-  // measured 23,453 / 9,840 / 8,904.
   // Raised 2026-11-09 for referrers from Android apps, dropped as direct until now:
   // measured 23,494 / 9,873 / 8,926.
   { entry: 'browser.ts', file: 'invisit.js', budgets: { raw: 23_520, gzip: 9_888, brotli: 8_960 } },
@@ -60,8 +48,6 @@ const BUNDLES: { entry: string; file: string; budgets: Sizes }[] = [
     file: 'invisit-overlay.js',
     budgets: { raw: 22_528, gzip: 9_216, brotli: 8_192 },
   },
-  // Raised 2026-11-21 for dropping what Brave and Firefox on iOS evaluate into the page, which
-  // reaches the dashboard as the site's own code: measured 4,404 / 2,297 / 2,095.
   // Raised 2026-12-17 for telling an iPad on a desktop site from a Mac (touch=1 on the errors
   // address): measured 4,461 / 2,330 / 2,119.
   {

@@ -14,10 +14,8 @@ export const PAGE_TITLE_MAX_LENGTH = 256
 export const TITLE_WAIT_MS = 2_000
 /* How long events wait for the site's settings before they go out regardless. */
 export const CONFIG_WAIT_MS = 3_000
-const SELECTOR_MAX_LENGTH = 256
 export const ELEMENT_TEXT_MAX_LENGTH = 128
 export const EXTERNAL_USER_ID_MAX_LENGTH = 128
-const CLIENT_SESSION_ID_MAX_LENGTH = 64
 export const ACTION_ID_MAX_LENGTH = 64
 export const MAX_EVENTS_PER_BATCH = 100
 const MAX_BATCH_BYTES = 262_144
@@ -30,10 +28,8 @@ export const LIMITS = {
   urlMaxLength: URL_MAX_LENGTH,
   referrerMaxLength: REFERRER_MAX_LENGTH,
   pageTitleMaxLength: PAGE_TITLE_MAX_LENGTH,
-  selectorMaxLength: SELECTOR_MAX_LENGTH,
   elementTextMaxLength: ELEMENT_TEXT_MAX_LENGTH,
   externalUserIdMaxLength: EXTERNAL_USER_ID_MAX_LENGTH,
-  clientSessionIdMaxLength: CLIENT_SESSION_ID_MAX_LENGTH,
   actionIdMaxLength: ACTION_ID_MAX_LENGTH,
   maxEventsPerBatch: MAX_EVENTS_PER_BATCH,
   maxBatchBytes: MAX_BATCH_BYTES,

@@ -7,7 +7,6 @@ export function createHover(win: Window) {
   const tip = h(doc, 'div', { class: 'tip glass', hidden: '' })
   let elements = new Map<Element, Totals>()
   let pageClicks = 0
-  let enabled = false
   let frame = 0
   let target: Element | null = null
   let shown: Element | null = null
@@ -27,7 +26,7 @@ export function createHover(win: Window) {
 
   const paint = (): void => {
     frame = 0
-    const el = enabled ? tracked(target) : null
+    const el = tracked(target)
     if (!el) return hide()
     const rect = el.getBoundingClientRect()
     if (!rect.width || !rect.height) return hide()
@@ -64,10 +63,9 @@ export function createHover(win: Window) {
 
   return {
     nodes: [box, tip],
-    set(next: Map<Element, Totals>, total: number, on: boolean): void {
+    set(next: Map<Element, Totals>, total: number): void {
       elements = next
       pageClicks = total
-      enabled = on
       shown = null
       schedule()
     },

@@ -68,7 +68,7 @@ export function controlText(element: Element, extraKeys: readonly string[]): str
 
 const ATTRIBUTE_ALLOWED = /^(?:data-[a-z0-9-]+|id|class|name|type|role|aria-label|href|title|alt)$/
 
-export interface ExtractContext {
+interface ExtractContext {
   readonly path: string
   readonly url: string
   readonly title: string

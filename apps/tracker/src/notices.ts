@@ -24,7 +24,6 @@ export function showIgnoreNotice(doc: Document, changed: 'ignored' | 'unignored'
       'padding:10px 14px;border-radius:6px;font:13px/1.4 system-ui,sans-serif;pointer-events:none',
   )
   const attach = (): void => {
-    if (!doc.body) return
     doc.body.appendChild(note)
     doc.defaultView?.setTimeout(() => note.remove(), 4000)
   }

@@ -32,8 +32,6 @@ const result = await Bun.build({
   external: ['isbot'],
   naming: { entry: '[name].js', chunk: 'chunk-[hash].js' },
 })
-if (!result.success) throw new AggregateError(result.logs, '@invisitdev/server did not build')
-
 for (const output of result.outputs) {
   const code = await output.text()
   const name = output.path.slice(OUT_DIR.length + 1)
