@@ -1,6 +1,6 @@
 {
   "name": "invisit",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": false,
   "description": "Installs invisit, privacy-first web analytics, in any web project with one command: npx invisit init.",
   "license": "MIT",

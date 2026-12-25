@@ -1,6 +1,6 @@
 {
   "name": "@invisitdev/react-native",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "description": "invisit for React Native and Expo apps: screens, events, sessions, installs and crashes, queued offline and sent in batches.",
   "license": "MIT",

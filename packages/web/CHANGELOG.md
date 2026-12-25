@@ -1,6 +1,6 @@
 # @invisitdev/web
 
-## Unreleased
+## 0.6.2 (2026-12-26)
 
 ### Changed
 
@@ -12,6 +12,7 @@
 - Property keys and query parameters that only contain a sensitive word, such as `author`, `passengers`, `compass`, `max_tokens` or `session_count`, are no longer dropped.
 - A page view is counted once when a visitor accepts the consent banner right after moving to another page of a single-page app.
 - Events the collector could not take are retried on time while the page stays open. The retry was often skipped until the next event.
+- Errors that Brave and Firefox on iOS cause in the page with their own scripts are no longer reported as your site's.
 - A page left open on a deleted site stays off when its hourly check fails.
 - A feedback form opened again while the last message is still sending keeps what is typed in it.
 - Opening a second heatmap link in the same tab uses its own dates and device.

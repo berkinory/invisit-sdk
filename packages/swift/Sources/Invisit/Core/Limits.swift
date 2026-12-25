@@ -4,7 +4,7 @@ import Foundation
    ships without the monorepo; the contract test fails if the two drift. */
 enum SDK {
     static let name = "invisit-swift"
-    static let version = "0.1.0"
+    static let version = "0.1.1"
 }
 
 enum Limits {

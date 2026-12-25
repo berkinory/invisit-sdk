@@ -77,15 +77,15 @@ Property values are strings, numbers, booleans, dates or nil; up to 32 per event
 
 ## Options
 
-| Option      | Default                   | What it does                                                                                        |
-| ----------- | ------------------------- | --------------------------------------------------------------------------------------------------- |
-| `debug`     | `false`                   | A development build: checked, answered, never stored.                                               |
-| `identity`  | `.install`                | `.session` mints a new id every session, so no two sessions can be tied together.                   |
+| Option      | Default                   | What it does                                                                                                                                                                         |
+| ----------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `debug`     | `false`                   | A development build: checked, answered, never stored.                                                                                                                                |
+| `identity`  | `.install`                | `.session` mints a new id every session, so no two sessions can be tied together.                                                                                                    |
 | `consent`   | `.granted`                | `.denied` collects nothing until `Invisit.setConsent(true)`. `.pending` holds calls in memory, writing nothing, until `setConsent` answers. `setConsent(false)` forgets the install. |
-| `lifecycle` | `true`                    | Opens, backgrounding, installs, updates and abnormal exits.                                         |
-| `crashes`   | `true`                    | Crashes, from the reports MetricKit delivers on the next launch.                                    |
-| `host`      | `https://api.invisit.dev` | Where the collector is.                                                                             |
-| `logLevel`  | `.warn` in debug          | `.none`, `.warn`, or `.debug` to also log every captured event and every send.                      |
+| `lifecycle` | `true`                    | Opens, backgrounding, installs, updates and abnormal exits.                                                                                                                          |
+| `crashes`   | `true`                    | Crashes, from the reports MetricKit delivers on the next launch.                                                                                                                     |
+| `host`      | `https://api.invisit.dev` | Where the collector is.                                                                                                                                                              |
+| `logLevel`  | `.warn` in debug          | `.none`, `.warn`, or `.debug` to also log every captured event and every send.                                                                                                       |
 
 ## Crashes
 

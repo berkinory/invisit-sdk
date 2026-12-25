@@ -4,7 +4,7 @@ Tags: analytics, web analytics, privacy, cookieless, statistics
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,10 @@ Clicks on any element become events with a `data-invisit-event` attribute, which
 Deleting the plugin removes its settings from WordPress. Analytics already collected stay in your invisit account until you delete the site there.
 
 == Changelog ==
+
+= 1.0.1 =
+* Roles whose names contain capitals or spaces can be left out of the numbers. Ticking them had no effect before.
+* The tracker loads as intended behind Cloudflare Rocket Loader on older WordPress versions too.
 
 = 1.0.0 =
 * First release: site ID, excluded roles, privacy and click options, excluded paths.
